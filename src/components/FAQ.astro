@@ -1,0 +1,126 @@
+---
+const faqs = [
+  {
+    q: 'How long does a site take to build?',
+    a: 'Budget sites typically take 2–3 days. Standard and Premium sites take 5–7 days depending on content and feedback speed.',
+  },
+  {
+    q: 'What do I need to provide?',
+    a: 'A short brief: what you do, your bio, links to any design references, and content (text & images). I handle the rest.',
+  },
+  {
+    q: 'What is Sanity CMS?',
+    a: 'Sanity is a headless CMS. It gives you a simple dashboard to edit your own content — blog posts, projects, contact info — without touching code.',
+  },
+  {
+    q: 'What does "support" mean?',
+    a: 'Support covers bug fixes, small text edits, and minor layout tweaks for the duration of your plan. Major redesigns are quoted separately.',
+  },
+  {
+    q: 'Can I upgrade my plan later?',
+    a: "Yes. You pay the difference. Just reach out and we'll sort it out quickly.",
+  },
+];
+---
+
+<section class="section" id="faq">
+  <div class="container">
+    <p class="section-label">05 / FAQ</p>
+
+    <div class="faq-list">
+      {
+        faqs.map((item) => (
+          <div class="faq-item reveal" data-faq>
+            <button class="faq-question" aria-expanded="false">
+              <span>{item.q}</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>{item.a}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-list {
+    border-top: 1px solid var(--border);
+    max-width: 680px;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .faq-question {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 22px 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--text);
+    text-align: left;
+    transition: color 0.2s;
+  }
+
+  .faq-question:hover {
+    color: var(--purple);
+  }
+
+  .faq-icon {
+    font-size: 18px;
+    line-height: 1;
+    color: var(--text-dim);
+    transition: transform 0.25s ease, color 0.2s;
+    flex-shrink: 0;
+  }
+
+  .faq-item.open .faq-icon {
+    transform: rotate(45deg);
+    color: var(--purple);
+  }
+
+  .faq-answer {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+  }
+
+  .faq-item.open .faq-answer {
+    max-height: 200px;
+    padding-bottom: 22px;
+  }
+
+  .faq-answer p {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.85;
+    padding-right: 40px;
+  }
+</style>
+
+<script>
+  document.querySelectorAll('[data-faq]').forEach((item) => {
+    const btn = item.querySelector('.faq-question') as HTMLButtonElement;
+    btn?.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('[data-faq]').forEach((el) => {
+        el.classList.remove('open');
+        el.querySelector('.faq-question')?.setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+</script>

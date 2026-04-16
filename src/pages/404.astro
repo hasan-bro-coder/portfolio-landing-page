@@ -1,0 +1,280 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout
+  title="404 — Page Not Found · arif.dev"
+  description="This page doesn't exist."
+>
+  <Nav />
+
+  <main class="not-found">
+    <!-- Dual nebula glow -->
+    <div class="nf-nebula nf-nebula--tr" aria-hidden="true"></div>
+    <div class="nf-nebula nf-nebula--bl" aria-hidden="true"></div>
+
+    <div class="container nf-inner">
+      <p class="nf-label">
+        <span class="nf-dot"></span>
+        Error · Page not found
+      </p>
+
+      <div class="nf-number mb-8" aria-hidden="true">
+        <span class="nf-number--accent">404</span>
+      </div>
+
+      <h1 class="nf-headline">
+        This page<br />doesn't <em>exist.</em>
+      </h1>
+
+      <p class="nf-sub">
+        The link might be broken, the page may have moved,<br />
+        or you wandered somewhere you weren't supposed to be.
+      </p>
+
+      <div class="nf-actions">
+        <button class="btn-primary" id="nf-back">← Go back</button>
+        <a href="/" class="btn-accent">Home</a>
+      </div>
+
+      <!-- Quick nav links -->
+      <nav class="nf-links" aria-label="Quick links">
+        <a href="/#work" class="nf-link">
+          <span class="nf-link-text">Work / Projects</span>
+          <span class="nf-link-arrow">→</span>
+        </a>
+        <a href="/#pricing" class="nf-link">
+          <span class="nf-link-text">Pricing</span>
+          <span class="nf-link-arrow">→</span>
+        </a>
+        <a href="/#reviews" class="nf-link">
+          <span class="nf-link-text">Reviews</span>
+          <span class="nf-link-arrow">→</span>
+        </a>
+        <a href="/#contact" class="nf-link">
+          <span class="nf-link-text">Contact me</span>
+          <span class="nf-link-arrow">→</span>
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  /* ── Page shell ── */
+  .not-found {
+    position: relative;
+    overflow: hidden;
+    min-height: calc(100vh - 56px - 65px); /* viewport minus nav + footer */
+    display: flex;
+    align-items: center;
+    padding: 80px 0;
+  }
+
+  /* ── Dual nebula ── */
+  .nf-nebula {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .nf-nebula--tr {
+    top: -100px;
+    right: -80px;
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(
+      circle at 50%,
+      #6b4af7 0%,
+      #4a2db5 22%,
+      #1a0d4a 50%,
+      transparent 70%
+    );
+    opacity: 0.14;
+    filter: blur(36px);
+  }
+
+  .nf-nebula--bl {
+    bottom: -80px;
+    left: -80px;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(
+      circle at 50%,
+      #3b2fa0 0%,
+      #1a0d4a 40%,
+      transparent 68%
+    );
+    opacity: 0.1;
+    filter: blur(28px);
+  }
+
+  /* ── Content ── */
+  .nf-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 580px; /* narrower than .container — intentional */
+  }
+
+  .nf-label {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nf-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--purple);
+    box-shadow: 0 0 8px var(--purple);
+    flex-shrink: 0;
+  }
+
+  /* ── Giant 404 ── */
+  .nf-number {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(96px, 18vw, 168px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--border-mid);
+    margin-bottom: 32px;
+    user-select: none;
+  }
+
+  .nf-number--accent {
+    color: var(--purple);
+    -webkit-text-stroke: 0;
+  }
+
+  .nf-rule {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0 0 32px;
+  }
+
+  .nf-headline {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(28px, 4.5vw, 44px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+
+  .nf-headline em {
+    font-style: italic;
+    color: var(--purple);
+  }
+
+  .nf-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.85;
+    margin-bottom: 40px;
+    max-width: 400px;
+  }
+
+  /* ── Actions ── */
+  .nf-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+
+  /* ── Quick links ── */
+  .nf-links {
+    border-top: 1px solid var(--border);
+  }
+
+  .nf-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .nf-link:hover .nf-link-text {
+    color: var(--text);
+  }
+  .nf-link:hover .nf-link-arrow {
+    color: var(--purple);
+  }
+
+  .nf-link-text {
+    font-size: 12px;
+    color: var(--text-muted);
+    transition: color 0.2s;
+  }
+
+  .nf-link-arrow {
+    font-size: 13px;
+    color: var(--text-dim);
+    transition: color 0.2s;
+  }
+
+  /* ── Footer ── */
+  .nf-footer {
+    border-top: 1px solid var(--border);
+    background: var(--bg-surface);
+    padding: 22px 0;
+  }
+
+  .nf-footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .nf-footer-logo {
+    font-family: "Playfair Display", serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .nf-footer-copy {
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    .not-found {
+      padding: 56px 0;
+      align-items: flex-start;
+    }
+    .nf-number {
+      font-size: clamp(80px, 22vw, 120px);
+    }
+    .nf-sub br {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  document.getElementById("nf-back")?.addEventListener("click", () => {
+    history.length > 1 ? history.back() : (window.location.href = "/");
+  });
+</script>

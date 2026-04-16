@@ -1,0 +1,216 @@
+---
+const plans = [
+  {
+    name: 'Budget',
+    price: '$30',
+    note: 'For a quick start',
+    features: [
+      'Minimal site and design',
+      'Basic customization',
+      'No admin panel',
+      '1 year support',
+    ],
+    highlight: false,
+    cta: 'Get started',
+  },
+  {
+    name: 'Standard',
+    price: '$60',
+    note: 'Most popular',
+    features: [
+      'Standard site (up to 6 pages)',
+      'Moderate customization',
+      'Sanity CMS included',
+      '2 years support',
+    ],
+    highlight: true,
+    cta: 'Get started',
+  },
+  {
+    name: 'Premium',
+    price: '$100',
+    note: 'Full quality',
+    features: [
+      'High-quality design',
+      'Heavy customization',
+      'Sanity CMS included',
+      '3 years support',
+    ],
+    highlight: false,
+    cta: 'Get started',
+  },
+];
+---
+
+<section class="section" id="pricing">
+  <div class="container">
+    <p class="section-label">03 / Pricing</p>
+
+    <div class="pricing-grid">
+      {
+        plans.map((plan) => (
+          <div class={`pricing-card reveal ${plan.highlight && false ? 'pricing-card--highlight' : ''}`}>
+            {plan.highlight && <span class="pricing-badge">Popular</span>}
+
+            <div class="pricing-header">
+              <span class="pricing-name">{plan.name}</span>
+              <span class="pricing-price">{plan.price}</span>
+              <span class="pricing-note">{plan.note}</span>
+            </div>
+
+            <ul class="pricing-features">
+              {plan.features.map((f) => (
+                <li>{f}</li>
+              ))}
+            </ul>
+
+            <a href="#contact" class={(plan.highlight && false) ? 'btn-accent pricing-cta' : 'btn-primary pricing-cta'}>
+              {plan.cta}
+            </a>
+          </div>
+        ))
+      }
+    </div>
+    
+    <p class="nf-label"><span class="nf-dot"></span>domain and hosting prices are not included</p>
+  </div>
+</section>
+
+<style>
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid var(--border);
+  }
+
+  .pricing-card {
+    padding: 36px 28px 28px;
+    position: relative;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    background: var(--bg);
+    transition: 500ms;
+    border: 1px solid var(--border);
+  }
+
+  .pricing-card:last-child {
+    border-right: none;
+  }
+
+  .pricing-card--highlight,.pricing-card:hover {
+    border: 1px solid var(--purple-border);
+    background: var(--purple-dim);
+    /* margin: -1px; */
+    z-index: 1;
+  }
+
+  .pricing-badge {
+    position: absolute;
+    top: -1px;
+    left: 28px;
+    background: var(--purple);
+    color: #0a0818;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+  }
+
+  .pricing-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 14px;
+  }
+
+  .pricing-name {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    display: block;
+  }
+
+  .pricing-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 44px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.05;
+    display: block;
+  }
+
+  .pricing-card--highlight .pricing-price {
+    color: var(--purple-bright);
+  }
+
+  .pricing-note {
+    font-size: 11px;
+    color: var(--text-dim);
+    display: block;
+  }
+
+  .pricing-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+  }
+
+  .pricing-features li {
+    font-size: 12px;
+    color: var(--text-muted);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .nf-label {
+    margin-top: 20px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nf-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--purple);
+    box-shadow: 0 0 8px var(--purple);
+    flex-shrink: 0;
+  }
+
+  .pricing-features li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--border-mid);
+  }
+
+  .pricing-card--highlight .pricing-features li {
+    color: #9898c0;
+  }
+
+  .pricing-cta {
+    text-align: center;
+    width: 100%;
+    display: block;
+  }
+
+  @media (max-width: 680px) {
+    .pricing-grid { grid-template-columns: 1fr; }
+    .pricing-card { border-right: none; border-bottom: 1px solid var(--border); }
+    .pricing-card:last-child { border-bottom: none; }
+    .pricing-card--highlight { margin: -1px; }
+  }
+</style>

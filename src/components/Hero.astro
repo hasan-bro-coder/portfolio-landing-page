@@ -1,0 +1,197 @@
+---
+---
+
+<section class="hero">
+  <!-- Space nebula glow — decorative only, top-right quadrant -->
+  <div class="hero-nebula" aria-hidden="true">
+    <!-- <div class="nebula-core"></div> -->
+    <div class="nebula-halo"></div>
+    <!-- <div class="nebula-dust"></div> -->
+  </div>
+
+  <div class="container hero-body">
+    <!-- <div class="hero-eyebrow">
+      <span class="eyebrow-dot"></span>
+      Available for new projects
+    </div> -->
+
+    <h1 class="hero-headline">
+      Portfolio sites<br />
+      that get you<br />
+      <em>hired.</em>
+    </h1>
+
+    <!-- empty breathing space — premium minimal feel -->
+    <div class="hero-spacer"></div>
+
+    <p class="hero-sub">
+      Clean, fast websites for <em>creative professional</em>.
+      <br />
+      Fixed price. No surprises. Ships in days.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#contact" class="btn-accent">Contact Me</a>
+      <a href="#work" class="btn-ghost">View work ↓</a>
+      <!-- <a href="#pricing" class="btn-accent">See Pricing</a> -->
+    </div>
+
+    <!-- <div class="hero-meta">
+      <span>Est. 2022</span>
+      <span class="hero-meta-sep">·</span>
+      <span>12 sites launched</span>
+      <span class="hero-meta-sep">·</span>
+      <span>3 day avg. delivery</span>
+    </div> -->
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 100px 0 210px;
+    border-bottom: 1px solid var(--border);
+    /* no bg gradient on the section itself */
+  }
+
+  /* ── Nebula glow (the only "gradient" — a decorative element) ── */
+  .hero-nebula {
+    position: absolute;
+    top: -80px;
+    right: -120px;
+    width: 560px;
+    height: 560px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .nebula-core {
+    position: absolute;
+    inset: 80px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 50% 50%,
+      #6b4af7 0%,
+      #4a2db5 30%,
+      transparent 72%
+    );
+    opacity: 0.22;
+    filter: blur(2px);
+  }
+
+  .nebula-halo {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 50% 50%,
+      #9b87f5 0%,
+      #4a2db5 20%,
+      #1a0d4a 50%,
+      transparent 72%
+    );
+    opacity: 0.14;
+    filter: blur(28px);
+  }
+
+  .nebula-dust {
+    position: absolute;
+    inset: -60px;
+    border-radius: 50%;
+    background: radial-gradient(
+      ellipse at 60% 40%,
+      #7c6aff 0%,
+      transparent 55%
+    );
+    opacity: 0.07;
+    filter: blur(48px);
+  }
+
+  /* ── Content ── */
+  .hero-body {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .eyebrow-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--purple);
+    box-shadow: 0 0 8px var(--purple);
+    flex-shrink: 0;
+  }
+
+  .hero-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 8.5vw, 96px);
+    font-weight: 800;
+    line-height: 1.04;
+    color: var(--text);
+    margin-bottom: 0;
+    letter-spacing: -0.025em;
+  }
+
+  .hero-body em {
+    font-style: italic;
+    color: var(--purple);
+  }
+
+  /* premium negative space */
+  .hero-spacer {
+    height: 56px;
+  }
+
+  .hero-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.85;
+    margin-bottom: 44px;
+    max-width: 390px;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+    margin-bottom: 72px;
+  }
+
+  /* subtle stat strip at bottom */
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.06em;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+    max-width: 380px;
+  }
+
+  .hero-meta-sep {
+    color: var(--border-mid);
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 80px 0 72px; }
+    .hero-nebula { width: 340px; height: 340px; right: -80px; top: -40px; }
+    .hero-spacer { height: 36px; }
+    .hero-meta { flex-wrap: wrap; gap: 8px; }
+  }
+</style>

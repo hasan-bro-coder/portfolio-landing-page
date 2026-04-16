@@ -1,0 +1,386 @@
+---
+// src/components/VideoShowcase.astro
+// Sits between <Hero /> and <Work /> in index.astro
+// Usage: <VideoShowcase />
+// Add your own video files to /public/videos/
+
+const videos = [
+  {
+    id: 'Showreel',
+    title: 'introduction to me and my work',
+    tag: 'Showreel',
+    src: '/blackhole.mp4',
+    thumb: '/videos/Showreel-thumb.jpg',
+  },
+//   {
+//     id: 'kemal',
+//     title: 'Kemal — Full-stack portfolio',
+//     tag: 'Standard',
+//     src: '/videos/kemal.mp4',
+//     thumb: '/videos/kemal-thumb.jpg',
+//   },
+//   {
+//     id: 'sofia',
+//     title: 'Sofia — Designer showcase',
+//     tag: 'Premium',
+//     src: '/videos/sofia.mp4',
+//     thumb: '/videos/sofia-thumb.jpg',
+//   },
+];
+---
+
+<section class="section vs-section" id="process">
+  <div class="container">
+    <p class="section-label">01 / Showreel</p>
+
+    <div class="vs-layout">
+
+      <!-- ── Main player ── -->
+      <div class="vs-player">
+        <div class="vs-frame">
+          <video
+            id="vs-video"
+            class="vs-video"
+            src={videos[0].src}
+            autoplay
+            loop
+            muted
+            playsinline
+          ></video>
+
+          <div class="vs-controls">
+            <button class="vs-btn" id="vs-play" aria-label="Pause">
+              <span id="vs-play-lbl">⏸ Pause</span>
+            </button>
+
+            <!-- thin progress bar -->
+            <div class="vs-progress" id="vs-progress" role="progressbar">
+              <div class="vs-progress-fill" id="vs-fill"></div>
+            </div>
+            <span class="vs-time" id="vs-time">0:00</span>
+
+            <button class="vs-btn" id="vs-mute" aria-label="Unmute">
+              <span id="vs-mute-lbl">🔇 Unmute</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- caption under player -->
+        <div class="vs-caption">
+          <span class="vs-caption-tag" id="vs-cap-tag">{videos[0].tag}</span>
+          <span class="vs-caption-title" id="vs-cap-title">{videos[0].title}</span>
+        </div>
+      </div>
+
+      <!-- ── Sidebar playlist ── -->
+      <!-- <aside class="vs-sidebar">
+        {
+          videos.map((v, i) => (
+            <button
+              class={`vs-item ${i === 0 ? 'vs-item--active' : ''}`}
+              data-vs-src={v.src}
+              data-vs-tag={v.tag}
+              data-vs-title={v.title}
+              data-vs-index={i}
+              aria-label={`Play: ${v.title}`}
+            >
+              <div class="vs-thumb" style={`background-image: url('${v.thumb}')`}>
+                <span class="vs-thumb-label">preview</span>
+              </div>
+              <div class="vs-item-info">
+                <p class="vs-item-title">{v.title}</p>
+                <span class="vs-item-tag">{v.tag}</span>
+              </div>
+            </button>
+          ))
+        }
+      </aside> -->
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .vs-section {
+    padding-bottom: 80px;
+  }
+
+  .vs-layout {
+    display: grid;
+    /* grid-template-columns: 1fr 260px; */
+    grid-template-columns: 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  /* ── Frame ── */
+  .vs-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-mid);
+    overflow: hidden;
+  }
+
+  /* purple top accent line */
+  .vs-frame::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: var(--purple);
+    opacity: 0.4;
+    z-index: 2;
+  }
+
+  .vs-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* ── Controls bar ── */
+  .vs-controls {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 40px 14px 14px;
+    background: linear-gradient(to top, rgba(9,9,14,0.85) 0%, transparent 100%);
+  }
+
+  .vs-btn {
+    background: rgba(9, 9, 14, 0.65);
+    border: 1px solid var(--border-mid);
+    color: var(--text-muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    backdrop-filter: blur(8px);
+    transition: border-color 0.2s, color 0.2s;
+    flex-shrink: 0;
+  }
+
+  .vs-btn:hover {
+    border-color: var(--purple-border);
+    color: var(--purple);
+  }
+
+  /* progress track */
+  .vs-progress {
+    flex: 1;
+    height: 1px;
+    background: var(--border-mid);
+    position: relative;
+    cursor: pointer;
+  }
+
+  .vs-progress-fill {
+    position: absolute;
+    top: 0; left: 0;
+    height: 100%;
+    width: 0%;
+    background: var(--purple);
+    transition: width 0.25s linear;
+  }
+
+  .vs-time {
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* caption */
+  .vs-caption {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0 0;
+  }
+
+  .vs-caption-tag {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--purple);
+  }
+
+  .vs-caption-title {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* ── Sidebar ── */
+  .vs-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .vs-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 14px 0;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    background: none;
+    cursor: pointer;
+    text-align: left;
+    color: inherit;
+    width: 100%;
+    transition: opacity 0.2s;
+  }
+
+  .vs-item:first-child {
+    border-top: 1px solid var(--border);
+  }
+
+  .vs-item:hover { opacity: 0.75; }
+
+  .vs-item--active { opacity: 1; }
+
+  .vs-thumb {
+    width: 80px;
+    flex-shrink: 0;
+    aspect-ratio: 16 / 9;
+    background: var(--bg-subtle) center / cover no-repeat;
+    border: 1px solid var(--border-mid);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.2s;
+  }
+
+  .vs-item--active .vs-thumb {
+    border-color: var(--purple);
+  }
+
+  .vs-thumb-label {
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  .vs-item-title {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-bottom: 4px;
+  }
+
+  .vs-item--active .vs-item-title {
+    color: var(--text);
+  }
+
+  .vs-item-tag {
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--purple);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 720px) {
+    .vs-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .vs-sidebar {
+      flex-direction: row;
+      overflow-x: auto;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .vs-item {
+      flex-direction: column;
+      min-width: 160px;
+      padding: 14px;
+      border: none;
+    }
+
+    .vs-item:first-child { border-top: none; }
+    .vs-thumb { width: 100%; }
+  }
+</style>
+
+<script>
+  const video    = document.getElementById('vs-video')    as HTMLVideoElement;
+  const playBtn  = document.getElementById('vs-play')     as HTMLButtonElement;
+  const playLbl  = document.getElementById('vs-play-lbl') as HTMLElement;
+  const muteBtn  = document.getElementById('vs-mute')     as HTMLButtonElement;
+  const muteLbl  = document.getElementById('vs-mute-lbl') as HTMLElement;
+  const fill     = document.getElementById('vs-fill')     as HTMLElement;
+  const timeEl   = document.getElementById('vs-time')     as HTMLElement;
+  const progress = document.getElementById('vs-progress') as HTMLElement;
+  const capTag   = document.getElementById('vs-cap-tag')   as HTMLElement;
+  const capTitle = document.getElementById('vs-cap-title') as HTMLElement;
+
+  /* ── Play / Pause ── */
+  playBtn.addEventListener('click', () => {
+    if (video.paused) {
+      video.play();
+      playLbl.textContent = '⏸ Pause';
+    } else {
+      video.pause();
+      playLbl.textContent = '▶ Play';
+    }
+  });
+
+  /* ── Mute / Unmute ── */
+  muteBtn.addEventListener('click', () => {
+    video.muted = !video.muted;
+    muteLbl.textContent = video.muted ? '🔇 Unmute' : '🔊 Mute';
+  });
+
+  /* ── Progress bar ── */
+  video.addEventListener('timeupdate', () => {
+    if (!video.duration) return;
+    const pct = (video.currentTime / video.duration) * 100;
+    fill.style.width = `${pct}%`;
+
+    const m = Math.floor(video.currentTime / 60);
+    const s = Math.floor(video.currentTime % 60).toString().padStart(2, '0');
+    timeEl.textContent = `${m}:${s}`;
+  });
+
+  /* click to seek */
+  progress.addEventListener('click', (e) => {
+    const rect = progress.getBoundingClientRect();
+    const pct = (e.clientX - rect.left) / rect.width;
+    video.currentTime = pct * video.duration;
+  });
+
+  /* ── Playlist switching ── */
+  document.querySelectorAll<HTMLButtonElement>('[data-vs-src]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const src   = btn.dataset.vsSrc!;
+      const tag   = btn.dataset.vsTag!;
+      const title = btn.dataset.vsTitle!;
+
+      video.src = src;
+      video.play();
+      playLbl.textContent = '⏸ Pause';
+
+      capTag.textContent   = tag;
+      capTitle.textContent = title;
+
+      document.querySelectorAll('[data-vs-src]').forEach((el) =>
+        el.classList.remove('vs-item--active')
+      );
+      btn.classList.add('vs-item--active');
+    });
+  });
+</script>

@@ -1,0 +1,164 @@
+---
+let year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="footer-logo">Hasan.dev</span>
+      <p class="footer-tagline">
+        Portfolio websites for <em>creative professional</em>.
+      </p>
+    </div>
+
+    <div class="footer-cols">
+      <div class="footer-col">
+        <span class="footer-col-title">Navigate</span>
+        <ul class="footer-links">
+          <li><a href="#work">Work</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <span class="footer-col-title">Plans</span>
+        <ul class="footer-links">
+          <li><a href="#pricing">Budget — $30</a></li>
+          <li><a href="#pricing">Standard — $60</a></li>
+          <li><a href="#pricing">Premium — $100</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <span class="footer-col-title">Reach out</span>
+        <ul class="footer-links">
+          <li><a href="mailto:hasanur.professional@gmail.com">hasanur.professional@gmail.com</a></li>
+          <li>
+            <a href="https://github.com/hasan-bro-coder" target="_blank" rel="noopener"
+              >GitHub</a>
+          </li>
+          <li>
+            <a
+              href="https://www.linkedin.com/in/hasanur-rahman-semicolon/"
+              target="_blank"
+              rel="noopener">LinkedIn</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <span class="footer-copy">© {year} hasan.dev — All rights reserved</span>
+    <span class="footer-built">Built with Astro</span>
+  </div>
+</footer>
+
+<style>
+  /* ── Footer ── */
+  .footer {
+    border-top: 1px solid var(--border);
+    background: var(--bg-surface);
+    padding-top: 64px;
+  }
+
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    padding-bottom: 64px;
+  }
+
+  .footer-logo {
+    font-family: "Playfair Display", serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .footer-tagline {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 200px;
+  }
+
+  .footer-cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+
+  .footer-col-title {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-links a {
+    font-size: 12px;
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover {
+    color: var(--text);
+  }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 24px;
+    padding-bottom: 32px;
+  }
+
+  .footer-copy {
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  .footer-built {
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 760px) {
+    .footer-inner {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+
+    .footer-cols {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .footer-cols {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

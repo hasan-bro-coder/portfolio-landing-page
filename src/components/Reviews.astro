@@ -1,0 +1,83 @@
+---
+const reviews = [
+  {
+    quote: 'Game knows Game',
+    name: 'zafeer',
+    role: 'Full-Time Gamer',
+  },
+  // {
+  //   quote: 'The Standard plan was well worth it. I had a Sanity CMS set up and a live site within a week. Straightforward process.',
+  //   name: 'Sofia Reyes',
+  //   role: 'UI Designer',
+  // },
+  // {
+  //   quote: 'No back-and-forth. I gave a brief, Arif built it. Simple as that.',
+  //   name: 'Ben Carter',
+  //   role: 'Backend Engineer',
+  // },
+];
+---
+
+<section class="section" id="reviews">
+  <div class="container">
+    <p class="section-label">04 / Reviews</p>
+
+    <div class="reviews-grid">
+      {
+        reviews.map((r) => (
+          <blockquote class="review reveal">
+            <p class="review-quote">"{r.quote}"</p>
+            <footer class="review-footer">
+              <span class="review-name">{r.name}</span>
+              <span class="review-role">{r.role}</span>
+            </footer>
+          </blockquote>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+
+  .review {
+    border-top: 1px solid var(--purple-border);
+    padding-top: 28px;
+  }
+
+  .review-quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--text);
+    margin-bottom: 24px;
+    opacity: 0.85;
+  }
+
+  .review-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .review-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .review-role {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 680px) {
+    .reviews-grid { grid-template-columns: 1fr; gap: 28px; }
+  }
+</style>

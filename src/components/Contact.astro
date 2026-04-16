@@ -1,0 +1,263 @@
+---
+---
+
+<!-- Contact Form Section -->
+<section class="section" id="contact">
+  <div class="container">
+    <p class="section-label">06 / Contact</p>
+
+    <div class="contact-layout">
+      <!-- Left: headline + info -->
+      <div class="contact-left reveal">
+        <h2 class="contact-headline">
+          Let's build<br /><em>your site.</em>
+        </h2>
+        <p class="contact-sub">
+          Send a short brief and I'll reply within 24 hours.<br />
+          No commitment required.
+        </p>
+        <div class="contact-details">
+          <div class="contact-detail-row">
+            <span class="detail-label">Email</span>
+            <a href="mailto:hello@arif.dev" class="detail-value">hasanur.professional@gmail.com</a>
+          </div>
+          <div class="contact-detail-row">
+            <span class="detail-label">Response</span>
+            <span class="detail-value">Within 24 hours</span>
+          </div>
+          <div class="contact-detail-row">
+            <span class="detail-label">Timezone</span>
+            <span class="detail-value">UTC+6 (Bangladesh)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: form -->
+      <form class="contact-form reveal" id="contact-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="cf-name">Your name</label>
+          <input
+            type="text"
+            id="cf-name"
+            name="name"
+            placeholder="Jane Smith"
+            autocomplete="name"
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="cf-email">Email address</label>
+          <input
+            type="email"
+            id="cf-email"
+            name="email"
+            placeholder="jane@example.com"
+            autocomplete="email"
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="cf-plan">Plan you're interested in</label>
+          <select id="cf-plan" name="plan">
+            <option value="">— Select a plan</option>
+            <option value="budget">Budget ($30)</option>
+            <option value="standard">Standard ($60)</option>
+            <option value="premium">Premium ($100)</option>
+            <option value="unsure">Not sure yet</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="cf-message">Tell me about your project</label>
+          <textarea
+            id="cf-message"
+            name="message"
+            rows="5"
+            placeholder="What do you do? What kind of site are you looking for? Any references?"
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn-accent form-submit">Send message →</button>
+
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<!-- <footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="footer-logo">arif.dev</span>
+      <p class="footer-tagline">Portfolio websites for developers & designers.</p>
+    </div>
+
+    <div class="footer-cols">
+      <div class="footer-col">
+        <span class="footer-col-title">Navigate</span>
+        <ul class="footer-links">
+          <li><a href="#work">Work</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <span class="footer-col-title">Plans</span>
+        <ul class="footer-links">
+          <li><a href="#pricing">Budget — $30</a></li>
+          <li><a href="#pricing">Standard — $60</a></li>
+          <li><a href="#pricing">Premium — $100</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <span class="footer-col-title">Reach out</span>
+        <ul class="footer-links">
+          <li><a href="mailto:hello@arif.dev">hello@arif.dev</a></li>
+          <li><a href="https://github.com/arif" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://linkedin.com/in/arif" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <span class="footer-copy">© 2024 arif.dev — All rights reserved</span>
+    <span class="footer-built">Built with Astro & Sanity</span>
+  </div>
+</footer> -->
+
+<style>
+  /* ── Contact Layout ── */
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+
+  .contact-headline em {
+    font-style: italic;
+    color: var(--purple);
+  }
+
+  .contact-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.85;
+    margin-bottom: 40px;
+  }
+
+  .contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .contact-detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 16px;
+  }
+
+  .detail-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  .detail-value {
+    font-size: 12px;
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  a.detail-value:hover {
+    color: var(--purple);
+  }
+
+  /* ── Form ── */
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .form-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* select inherits input styles from global.css */
+  select {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--text);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-mid);
+    padding: 14px 16px;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.2s;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2356566e' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+  }
+
+  select:focus {
+    border-color: var(--purple-border);
+  }
+
+  select option {
+    background: var(--bg-surface);
+    color: var(--text);
+  }
+
+  .form-submit {
+    align-self: flex-start;
+  }
+
+  .form-note {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: -4px;
+  }
+
+
+  /* ── Responsive ── */
+  @media (max-width: 760px) {
+    .contact-layout {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+  }
+</style>

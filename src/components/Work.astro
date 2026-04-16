@@ -1,0 +1,137 @@
+---
+import {projects} from '../data/projects';
+---
+
+<section class="section" id="work">
+  <div class="container">
+    <p class="section-label">02 / Work</p>
+
+    <div class="work-grid">
+      {
+        projects.map((p, i) => (
+          <a href={`/work/${p.slug}`} class="project-card reveal">
+            <div class="project-image" aria-label="Project screenshot placeholder">
+              <span class="project-image-label">screenshot</span>
+              <span class="project-hover-label">View project →</span>
+            </div>
+            <div class="project-info">
+              <div class="project-top">
+                <span class="project-tag">{p.plan}</span>
+                <span class="project-year">{p.year}</span>
+              </div>
+              <h3 class="project-title">{p.title}</h3>
+              <p class="project-desc">{p.tagline}</p>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .project-card {
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.2s;
+  }
+
+  .project-card:hover {
+    background: var(--bg-surface);
+  }
+
+  .project-image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--bg-subtle);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .project-image-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    font-family: 'IBM Plex Mono', monospace;
+    transition: opacity 0.2s;
+  }
+
+  .project-hover-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--purple);
+    opacity: 0;
+    transition: opacity 0.2s;
+    background: rgba(9, 9, 14, 0.7);
+  }
+
+  .project-card:hover .project-hover-label {
+    opacity: 1;
+  }
+
+  .project-card:hover .project-image-label {
+    opacity: 0;
+  }
+
+  .project-info {
+    padding: 20px 24px 26px;
+    border-top: 1px solid var(--border);
+  }
+
+  .project-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .project-tag {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--purple);
+  }
+
+  .project-year {
+    font-size: 10px;
+    color: var(--text-dim);
+  }
+
+  .project-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .project-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  @media (max-width: 600px) {
+    .work-grid { grid-template-columns: 1fr; }
+  }
+</style>

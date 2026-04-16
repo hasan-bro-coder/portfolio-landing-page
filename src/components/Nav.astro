@@ -1,0 +1,94 @@
+---
+
+---
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="/" class="nav-logo">Hasan.dev</a>
+    <ul class="nav-links">
+      <li><a href="/#work" class="links">Work</a></li>
+      <li><a href="/#pricing" class="links">Pricing</a></li>
+      <li class="contact-accent"><a href="/#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<style>
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(9, 9, 14, 0.88);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+
+  .contact-accent {
+    border-radius: 4px;
+    display: inline-block;
+    background: var(--purple);
+    color: var(--text);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 4px 16px;
+    text-decoration: none;
+    border: 1px solid var(--purple-border);
+    transition:
+      background 0.2s,
+      border-color 0.2s,
+      color 0.2s;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .contact-accent:hover {
+    background: var(--purple-dim);
+    color: var(--text-muted);
+    border-color: var(--purple);
+  }
+
+  .nav-logo {
+    font-family: "Playfair Display", serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+
+  .nav-links {
+    display: flex;
+    list-style: none;
+    gap: 36px;
+  }
+
+  .nav-links .links {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links .links:hover {
+    color: var(--text);
+  }
+
+  @media (max-width: 480px) {
+    .nav-links {
+      gap: 20px;
+    }
+  }
+</style>
